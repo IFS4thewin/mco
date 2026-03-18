@@ -1557,6 +1557,8 @@ def main(argv: List[str] | None = None) -> int:
         """Emit error event (if streaming) or print to stderr, then return 2."""
         if stream_callback:
             from datetime import datetime, timezone
+import utils.transport
+import utils.session
             stream_callback({
                 "type": "error", "code": code, "message": message,
                 "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
